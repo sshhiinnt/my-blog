@@ -8,9 +8,8 @@ import Image from "next/image"
 export default function EquipmentArtLink() {
     return (
         <div className="bg-surface w-full">
-            <h2 className="text-center text-accent text-xl font-bold pt-32">初心者必見！！</h2>
-            <h2 className="text-center text-accent text-xl font-bold pt-4">↓登山三種の神器の選び方↓</h2>
-            <ul className="flex flex-col md:grid grid-cols-2 gap-4 px-4 md:gap-16 mx-4 md:mx-32">
+            <h2 className="text-center text-accent text-xl font-bold pt-32">登山三種の神器の選び方</h2>
+            <ul className="flex md:grid grid-cols-4 gap-4 px-4 md:gap-16 mx-4 md:mx-32">
                 <li className="">
                     <Link href={`/categories/${encodeURIComponent("道具・装備")}`}>
                         <Image
@@ -33,7 +32,7 @@ export default function EquipmentArtLink() {
                             width={720}
                             className="hover:scale-95 transition-transform mt-16 rounded-md"
                         />
-                        <div className="absolute bottom-16 left-8">
+                        <div className="absolute bottom-4 left-4">
                             <p className="font-noto font-semibold text-text text-2xl hidden md:block">登山靴</p>
                         </div>
                     </Link>
@@ -48,7 +47,7 @@ export default function EquipmentArtLink() {
                             width={720}
                             className="mt-16 rounded-md"
                         />
-                        <div className="absolute bottom-16 left-8">
+                        <div className="absolute bottom-4 left-4">
                             <p className="font-noto font-semibold text-text text-2xl hidden md:block">レインウェア</p>
                         </div>
                     </Link>
@@ -63,8 +62,8 @@ export default function EquipmentArtLink() {
                             width={720}
                             className="hover:scale-95 transition-transform mt-16 rounded-md"
                         />
-                        <div className="absolute bottom-16 left-8">
-                            <p className="font-noto font-semibold text-text text-2xl hidden md:block">登山ザック</p>
+                        <div className="absolute bottom-4 left-4">
+                            <p className="font-noto font-semibold text-text text-2xl hidden md:block">ザック</p>
                         </div>
                     </Link>
                     <p className="text-text font-bold text-lg text-center md:hidden">ザック</p>

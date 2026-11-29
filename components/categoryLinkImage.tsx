@@ -66,6 +66,18 @@ export default function CategoryLinkImage() {
                             <h5 className="absolute bottom-4 left-4 px-2 py-1 rounded text-2xl text-white font-noto font-semibold">ひとりごと</h5>
                         </div>
                     </Link>
+
+                    <Link href={`/categories/${encodeURIComponent("技術と安全")}`}>
+                        <div className="relative min-w-[300px] h-56">
+                            <Image
+                                src={"/images/anzen.jpg"}
+                                alt="ひとりごとカテゴリーのイメージ画像"
+                                fill
+                                className="object-cover rounded-md"
+                            />
+                            <h5 className="absolute bottom-4 left-4 px-2 py-1 rounded text-2xl text-white font-noto font-semibold">技術と安全</h5>
+                        </div>
+                    </Link>
                 </div>
             </nav >
         </div>

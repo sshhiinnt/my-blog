@@ -6,6 +6,7 @@ import EquipmentArtLink from "components/equpmentArtlink";
 import Link from "next/link";
 import HeaderArchiveDropDown from "components/selectArchive";
 import HeaderAreaDropDown from "components/selectArea";
+import YoutubeVideos from "components/youtubeVideos";
 
 
 export async function generateMetadata() {
@@ -36,6 +37,7 @@ export default function Home() {
                     <HeaderArchiveDropDown />
                     <HeaderAreaDropDown />
                 </nav>
+                <YoutubeVideos />
                 <main className="flex justify-center bg-surface">
                     <article className="max-w-4xl w-full">
                         <NewArticle page={1} />

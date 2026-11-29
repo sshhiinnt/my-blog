@@ -10,7 +10,7 @@ type YoutubeVideo = {
 
 async function getYoutubeVideos(): Promise<YoutubeVideo[]> {
 
-    const channelId = process.env.YOUTUBE_CHANNEL_ID;
+    const channelId = "UCbEeCr1SL3YRT8lBiRniGlQ";
 
     if (!channelId) {
         return [];

@@ -9,7 +9,7 @@ export default function EquipmentArtLink() {
     return (
         <div className="bg-surface w-full">
             <h2 className="text-center text-accent text-xl font-bold pt-32">登山三種の神器の選び方</h2>
-            <ul className="flex md:grid grid-cols-4 gap-4 px-4 md:gap-16 mx-4 md:mx-32">
+            <ul className="flex md:grid grid-cols-3 gap-4 px-4 md:gap-16 mx-4 md:mx-32">
                 <li className="hover:scale-95 transition-transform">
                     <Link href={"https://yamaori.jp/posts/how-to-choose-mountaineering-boots"}
                         className="relative"

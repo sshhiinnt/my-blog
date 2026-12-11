@@ -1,11 +1,11 @@
 import Link from "next/link";
-import ReactMarkdown from "react-markdown";
 import Image from "next/image";
 
 type Post = {
     _id: string;
     title: string;
     content: string;
+    description: string;
     slug: string;
     thumbnailUrl: string;
     category: {
@@ -33,12 +33,10 @@ const NewArticle = async ({ }: Props) => {
         if (!baseUrl) throw new Error("NEXT_PUBLIC_BASE_URLが設定されていません")
 
         const res = await fetch(`${baseUrl}/api/posts`);
-        console.log("fetch:", res.ok);
         if (!res.ok) {
             console.error("Fetch failed:", res.statusText);
         } else {
             const data = await res.json();
-            console.log(data);
             posts = data.posts ?? [];
         }
 
@@ -54,8 +52,8 @@ const NewArticle = async ({ }: Props) => {
         )
     }
     return (
-        <main className="bg-surface max-w-4xl w-full">
-            <h4 className="font-noto font-semibold text-xl text-text text-center my-16">新着記事</h4>
+        <section className="bg-surface max-w-4xl w-full">
+            <h2 className="font-noto font-semibold text-xl text-text text-center my-16">新着記事</h2>
             <ul className="flex flex-col md:grid grid-cols-3 gap-16 mx-4">
                 {posts.map((post) => (
                     <li key={post._id} className="flex flex-col bg-white w-full p-4 rounded-md">
@@ -77,21 +75,19 @@ const NewArticle = async ({ }: Props) => {
                             <div className="gap-4">
                                 <p className="text-gray-500 hover:opacity-70"><Link href={`/categories/${post.category.group}/${post.category.slug}`}>・{post.category.name}</Link></p>
                             </div>
-                            <p className="text-sm">{post.climbDate ? new Date(post.climbDate).toISOString().split("T")[0] : "未設定"}</p>
+                            <p className="text-sm">{post.climbDate ? new Date(post.climbDate).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo", }) : "登山日未定"}</p>
                             <div className="text-sm">
-                                <ReactMarkdown>
-                                    {post.content.slice(0, 50) + "......"}
-                                </ReactMarkdown>
+                                {post.description || "記事の詳細はこちら"}
                             </div>
                         </div>
                     </li>
 
                 ))}
-                <div className="flex justify-center items-center">
+                <li className="flex justify-center items-center">
                     <Link href={`/article/page/1`} className="inline-flex items-center justify-center px-6 py-4 bg-accent backdrop-blur-md text-text text-lg font-noto font-semibold  border border-white/50 rounded-3xl hover:opacity-80">もっと見る</Link>
-                </div>
+                </li>
             </ul>
-        </main >
+        </ section>
     )
 }
 

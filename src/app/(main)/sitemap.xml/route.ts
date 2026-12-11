@@ -18,7 +18,7 @@ export async function GET() {
     const postUrls = posts.map(post => `
         <url>
             <loc>${baseUrl}/posts/${encodeURIComponent(post.slug)}</loc>
-            <lastmod>${new Date(post.updatedAt || new Date()).toISOString()}</lastmod>
+            ${post.updatedAt ? `<lastmod>${new Date(post.updatedAt).toISOString()}</lastmod>` : ""}
             <changefreq>weekly</changefreq>
             <priority>0.8</priority>
         </url>

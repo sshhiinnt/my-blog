@@ -28,8 +28,7 @@ const getPost = cache(async (slug: string) => {
 });
 
 export async function generateMetadata({ params }: Props) {
-    const { slug: slugStr } = await params;
-    const slug = decodeURIComponent(slugStr);
+    const { slug } = await params;
     const post = await getPost(slug);
 
     if (!post) {
@@ -38,9 +37,9 @@ export async function generateMetadata({ params }: Props) {
 
     return {
         title: `${post.title} | YAMAORI`,
-        description: post.description || "記事の説明が表示されます。",
+        description: post.description || post.title,
         alternates: {
-            canonical: `https://yamaori.jp/posts/${slug}`,
+            canonical: `https://yamaori.jp/posts/${encodeURIComponent(slug)}`,
         },
     };
 }
@@ -50,8 +49,7 @@ export async function generateMetadata({ params }: Props) {
 
 
 export default async function postPage({ params }: Props) {
-    const { slug: slugStr } = await params;
-    const slug = decodeURIComponent(slugStr);
+    const { slug } = await params;
     const post = await getPost(slug);
 
     if (!post) {
@@ -61,15 +59,17 @@ export default async function postPage({ params }: Props) {
     const category = await Category.findOne({ slug: post.category.slug })
 
     const relatedPosts = await Post.find({
-        area: post.area
+        area: post.area,
+        slug: { $ne: post.slug }
     })
         .sort({ createdAt: -1 })
-        .limit(5);
+        .limit(5)
+        .lean();
 
     return (
         <>
             <ArticleSchema
-                url={`https://yamaori.jp/posts/${post.slug}`}
+                url={`https://yamaori.jp/posts/${encodeURIComponent(post.slug)}`}
                 description={post.description}
                 headline={post.title}
                 image={post.thumbnailUrl}
@@ -97,7 +97,7 @@ export default async function postPage({ params }: Props) {
                                     return (
                                         <figure className="my-6">
                                             <Image src={url} alt={alt || ""} width={imgMeta?.width || 800} height={imgMeta?.height || 600} />
-                                            {alt &&(
+                                            {alt && (
                                                 <figcaption className="text-center text-sm text-gray-500 mt-2">
                                                     {alt}
                                                 </figcaption>
@@ -111,10 +111,10 @@ export default async function postPage({ params }: Props) {
                     </article>
                     <div className="text-right text-gray-500 p-4">
                         <p>
-                            投稿日：{new Date(post.createdAt).toLocaleString()}{""}
+                            投稿日：{new Date(post.createdAt).toLocaleString("ja-JP")}{""}
                         </p>
                         <p>
-                            更新日：{new Date(post.updatedAt).toLocaleString()}{""}
+                            更新日：{new Date(post.updatedAt || post.createdAt).toLocaleString("ja-JP")}{""}
                         </p>
                         <p>
                             {category && `カテゴリー：${category.name}`}
@@ -131,7 +131,7 @@ export default async function postPage({ params }: Props) {
                 <h2 className="text-text font-bold text-2xl text-center py-4">↓関連記事↓</h2>
                 <ul className="flex flex-col md:flex-row gap-4 py-4 px-4">
                     {relatedPosts.map(post => (
-                        <li key={post.area} className="w-full md:w-64">
+                        <li key={post.slug} className="w-full md:w-64">
                             <Link href={`/posts/${post.slug}`}>
                                 <Image src={post.thumbnailUrl}
                                     alt={post.title}
@@ -155,6 +155,6 @@ export async function generateStaticParams() {
     await connect();
     const posts = await Post.find().lean();
     return posts.map((post) => ({
-        slug: encodeURIComponent(post.slug)
+        slug: post.slug
     }));
 }

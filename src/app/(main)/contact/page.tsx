@@ -11,7 +11,7 @@ export async function generateMetadata() {
         title: "YAMAORI管理人へのお問い合わせ",
         description: "YAMAORI管理人へのお問い合わせフォームです",
         alternates: {
-            canonical: "https://yamori.jp/contact",
+            canonical: "https://yamaori.jp/contact",
         },
     };
 }
@@ -21,7 +21,7 @@ export default function Contact() {
         <>
             <ContactPageSchema
                 url="https://yamaori.jp/contact"
-                name="YAMAORI管理人"
+                name="お問い合わせ"
                 description="YAMAORI管理人へのお問い合わせページです。記事のご不明点やご依頼がある場合はこちらのページを利用してください"
                 lastReviewed="2025-08-26T15:00:00.000Z"
                 authorName="都市慎太郎"

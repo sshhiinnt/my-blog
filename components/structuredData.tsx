@@ -1,4 +1,3 @@
-import Head from "next/head";
 
 
 interface ArticleSchemaProps {
@@ -50,11 +49,14 @@ export function ArticleSchema({
 }: ArticleSchemaProps) {
     const schema: Record<string, unknown> = {
         "@context": "https://schema.org",
-        "@type": "Article",
-        "mainEntityOfPage": url,
+        "@type": "BlogPosting",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": url,
+        },
         "publisher": {
-            "@type": "BlogPosting",
-            "name": "YAMAORIブログ",
+            "@type": "Organization",
+            "name": "YAMAORI",
             "logo": { "@type": "ImageObject", "url": "https://yamaori.jp/images/yamaori_logo.png" },
         },
         "author": { "@type": "Person", "name": authorName }
@@ -66,11 +68,12 @@ export function ArticleSchema({
     if (dateModified) schema.dateModified = dateModified;
 
     return (
-        <Head>
-            <script type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-            />
-        </Head>
+        <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+                __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+            }}
+        />
     );
 }
 
@@ -104,12 +107,12 @@ export function WebPageSchema({
     if (description) schema.description = description;
 
     return (
-        <Head>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-            />
-        </Head>
+        <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+                __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+            }}
+        />
     );
 };
 
@@ -130,36 +133,42 @@ export function ContactPageSchema({
             "@type": "Person",
             "name": authorName,
         },
+        "lastReviewed": lastReviewed,
         "publisher": {
             "@type": "Organization",
             "name": "YAMAORI",
             "logo": {
                 "@type": "ImageObject",
                 "url": "https://yamaori.jp/images/yamaori_logo.png",
-            }
-        },
-        "lastReviewed": lastReviewed,
+            },
+            ... (contactEmail ? {
+
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "email": contactEmail,
+                    "contactType": "customer support",
+                }
+            } : {}),
+        }
     };
     if (description) schema.description = description;
-    if (contactEmail) schema.contactPoint = {
-        "@type": "ContactPoint",
-        email: contactEmail,
-        contactType: "customer support",
-    }
+
 
     return (
-        <Head>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-            />
-        </Head>
+        <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+                __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+            }
+            }
+        />
     );
 };
 
 export function ProfilePageSchema({
     url,
     name,
+    image,
     description,
     lastReviewed,
     authorName = "都市慎太郎",
@@ -171,19 +180,22 @@ export function ProfilePageSchema({
         "url": url,
         "name": name,
         "lastReviewed": lastReviewed,
-        "description": "YAMAORIは登山やアウトドアに関する情報を発信するブログブランドです。",
+        "description": description || "YAMAORIは登山やアウトドアに関する情報を発信するブログブランドです。",
         "mainEntity": {
-            "@type": "Organization",
-            "name": "YAMAORI",
-            "url": "https://yamaori.jp",
-            "logo": {
-                "@type": "ImageObject",
-                "url": "https://yamaori.jp/images/yamaori_logo_png"
+            "@type": "Person",
+            "name": authorName,
+            "image": image,
+            "jobTitle": "YAMAORI管理人",
+            "workFor": {
+                "@type": "Organization",
+                "name": "YAMAORI",
+                "url": "https://yamaori.jp",
             },
             "founder": {
                 "@type": "Person",
                 "name": "都市慎太郎",
             },
+            ...(sameAs?.length ? { sameAs } : {})
         },
         "publisher": {
             "@type": "Organization",
@@ -191,21 +203,19 @@ export function ProfilePageSchema({
             "logo": {
                 "@type": "ImageObject",
                 "url": "https://yamaori.jp/images/yamaori_logo.png",
-            }
+            },
         },
     };
-    if (description?.length) schema.description = description;
     if (authorName?.length) schema.author = { "@type": "Person", "name": authorName };
-    if (sameAs?.length) schema.sameAs = sameAs;
 
 
     return (
-        <Head>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-            />
-        </Head>
+        <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+                __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+            }}
+        />
     );
 };
 

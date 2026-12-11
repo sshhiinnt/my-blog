@@ -19,18 +19,19 @@ export default function Prof() {
             <ProfilePageSchema
                 url="https://yamaori.jp/profile"
                 name="YAMAORI管理人プロフィール"
-                description="YAMAORI管理人のプロフィールです"
+                image="https://yamaori.jp/images/plof.JPG"
+                description="元登山用品店店員、現在は高所ロープ作業に従事しているYAMAORI管理人のプロフィール。登山やクライミング、トレイルランニングなどの活動と、山に関する情報発信への思いを紹介します。"
                 lastReviewed="2025-08-26T15:00:00.000Z"
                 authorName="都市慎太郎"
             />
             <div className="flex justify-center bg-surface">
                 <main className="bg-accent max-w-4xl w-full rounded-3xl my-4 mx-4 ">
-                    <h2 className="font-bold text-3xl text-center py-4">Profile</h2>
+                    <h1 className="font-bold text-3xl text-center py-4">YAMAORI管理人プロフィール</h1>
                     <div className=" flex flex-col items-center">
                         <Image
                             src="/images/plof.JPG"
                             width={2108} height={2107}
-                            alt="YAMAORI筆者のプロフィール写真"
+                            alt="YAMAORI管理人のプロフィール写真"
                             className="size-96 rounded-3xl p-4 md:p-0" />
 
                         <div className="pt-4 text-center">
